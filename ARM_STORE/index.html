@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="logo-link" id="homeLogoLink" aria-label="ARM Home">
+        <img src="images/logo.jpeg" alt="ARM Logo" class="logo-img" />
+      </a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#watches-grid-section" class="nav-home-link">Watches Section</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="ctrl-btn" id="cartButton" aria-label="Cart">
+          <img src="images/icon-cart.svg" alt="Cart" class="ctrl-icon" />
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="ctrl-btn burger-btn" id="menuToggle" aria-label="Menu" aria-expanded="false">
+          <img src="images/icon-menu.svg" alt="Menu" class="ctrl-icon" />
+        </button>
+      </div>
+    </div>
+
+   <div class="mobile-menu" id="mobileDrawer">
+      <a href="#watches-grid-section" class="nav-home-link">Watches Section</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home Page View -->
+    <div id="homePageView">
+      <!-- Full-width Hero Banner with blended overlay, text on top, and hover effect -->
+      <section class="hero">
+        <div class="hero-banner">
+          <img src="images/HEADER.jpg" alt="ARM Watches" class="hero-bg-img" />
+          <div class="hero-overlay">
+            <div class="container hero-overlay-content">
+              <h1 class="hero-title">ARM</h1>
+              <p class="hero-summary">
+                Minimalist watches crafted for clean proportions, soft cream tones, and deep navy accents.
+              </p>
+              <a href="#watches-grid-section" class="hero-cta">Explore Watches</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <hr class="divider" />
+      </div>
+
+      <!-- More Description -->
+      <section class="more-description">
+        <div class="container description-lines">
+          <p>
+            Designed for everyday simplicity and calm presence, each timepiece brings together balanced lines and refined finishes.
+          </p>
+          <p>
+            Click any watch in the collection below to open its dedicated page and inspect its front, side, and back views.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3-Column Watches Grid -->
+      <section class="watches-section" id="watches-grid-section">
+        <div class="container">
+          <div class="watches-grid" id="productsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Dedicated Single Watch Page View -->
+    <section class="detail-view" id="productDetailSection" hidden>
+      <div class="container">
+        <div class="detail-top-bar">
+          <button type="button" class="back-btn" id="backFromDetailBtn">← Back to Watches</button>
+          <span class="detail-breadcrumb" id="detailBreadcrumb">ARM / Watch</span>
+        </div>
+
+        <div class="detail-layout">
+          <div class="detail-gallery">
+            <div class="detail-main-frame">
+              <img src="" alt="Watch angle" id="mainDetailImage" class="detail-main-photo" />
+            </div>
+
+            <div class="angle-thumbs" role="group" aria-label="Watch angles">
+              <button type="button" class="angle-thumb active" data-angle="front" id="thumbFront">
+                <img src="" alt="Front view" />
+                <span>Front</span>
+              </button>
+              <button type="button" class="angle-thumb" data-angle="side" id="thumbSide">
+                <img src="" alt="Side view" />
+                <span>Side</span>
+              </button>
+              <button type="button" class="angle-thumb" data-angle="back" id="thumbBack">
+                <img src="" alt="Back view" />
+                <span>Back</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-details">
+            <span class="detail-collection" id="detailCollection">ARM MINIMAL COLLECTION</span>
+            <h2 class="detail-heading" id="detailTitle">Watch</h2>
+            <p class="detail-cost" id="detailPrice">$150</p>
+            <p class="detail-text" id="detailDescription">Watch description.</p>
+
+            <div class="detail-specs-box">
+              <h3 class="specs-title">Watch Details</h3>
+              <ul class="specs-list" id="detailSpecs"></ul>
+            </div>
+
+            <button type="button" class="primary-btn" id="addToCartDetailBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Cart Page View -->
+    <section class="cart-page-view" id="cartPageSection" hidden>
+      <div class="container">
+        <div class="detail-top-bar">
+          <button type="button" class="back-btn" id="backFromCartBtn">← Back to Watches</button>
+          <span class="detail-breadcrumb">ARM / Shopping Bag</span>
+        </div>
+
+        <div class="cart-page-header">
+          <h1 class="detail-heading">Selected Timepieces</h1>
+          <p class="detail-text">Reviewed by specification, finish, and profile details.</p>
+        </div>
+
+        <div class="cart-page-layout">
+          <div class="cart-page-items" id="cartPageItems"></div>
+
+          <aside class="cart-summary-box">
+            <h2 class="specs-title">Order Summary</h2>
+            <div class="summary-line">
+              <span>Pieces</span>
+              <span id="summaryPiecesCount">0</span>
+            </div>
+            <div class="summary-line total-line">
+              <span>Total</span>
+              <strong id="cartPageTotal">$0</strong>
+            </div>
+            <button type="button" class="primary-btn full-width" id="checkoutBtn">Proceed to Checkout</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>ARM</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
